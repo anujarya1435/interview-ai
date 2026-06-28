@@ -5,6 +5,23 @@ const interviewReportModel = require("../models/interviewReport.model")
 
 
 
+async function generateInterViewReportController(req, res) {
+
+    console.log("FILE:", req.file);
+    console.log("BODY:", req.body);
+
+    if (!req.file) {
+        return res.status(400).json({
+            message: "Resume file not received."
+        });
+    }
+
+    const resumeContent = await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText();
+
+console.log(resumeContent);
+
+}
+
 /**
  * @description Controller to generate interview report based on user self description, resume and job description.
  */
